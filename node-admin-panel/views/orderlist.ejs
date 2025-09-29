@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style1.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<style>
+    /* General Styling */
+</style>
+
+<body>
+    <div class="dashboard-container">
+        <%- include("partials/sider") %>
+
+
+            <div class="main-content">
+                <%- include("partials/header") %>
+
+
+                    <section class="order-list-section">
+
+
+                        <div class="recent-purchases-card">
+                            <div class="recent-purchases-header">
+                                <h3>Recent Purchases</h3>
+                                <i class="fas fa-ellipsis-h header-icon"></i>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="orders-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="checkbox-cell"><input type="checkbox"></th>
+                                            <th>Product</th>
+                                            <th>Order ID</th>
+                                            <th>Date</th>
+                                            <th>Customer Name</th>
+                                            <th>Status</th>
+                                            <th>Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="checkbox-cell"><input type="checkbox"></td>
+                                            <td class="product-name">Lorem Ipsum</td>
+                                            <td>#25426</td>
+                                            <td>Nov 8th,2023</td>
+                                            <td>
+                                                <div class="customer-info">
+                                                    <div class="customer-avatar">K</div>
+                                                    Kavin
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="status-badge status-delivered">
+                                            <span class="status-dot"></span> Delivered
+                                                </span>
+                                            </td>
+                                            <td>₹200.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="checkbox-cell"><input type="checkbox"></td>
+                                            <td class="product-name">Lorem Ipsum</td>
+                                            <td>#25425</td>
+                                            <td>Nov 7th,2023</td>
+                                            <td>
+                                                <div class="customer-info">
+                                                    <div class="customer-avatar">K</div>
+                                                    Komael
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="status-badge status-canceled">
+                                            <span class="status-dot"></span> Canceled
+                                                </span>
+                                            </td>
+                                            <td>₹200.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="checkbox-cell"><input type="checkbox"></td>
+                                            <td class="product-name">Lorem Ipsum</td>
+                                            <td>#25424</td>
+                                            <td>Nov 6th,2023</td>
+                                            <td>
+                                                <div class="customer-info">
+                                                    <div class="customer-avatar">N</div>
+                                                    Nikhil
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="status-badge status-delivered">
+                                            <span class="status-dot"></span> Delivered
+                                                </span>
+                                            </td>
+                                            <td>₹200.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="checkbox-cell"><input type="checkbox"></td>
+                                            <td class="product-name">Lorem Ipsum</td>
+                                            <td>#25423</td>
+                                            <td>Nov 5th,2023</td>
+                                            <td>
+                                                <div class="customer-info">
+                                                    <div class="customer-avatar">S</div>
+                                                    Shivam
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="status-badge status-canceled">
+                                            <span class="status-dot"></span> Canceled
+                                                </span>
+                                            </td>
+                                            <td>₹200.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="checkbox-cell"><input type="checkbox"></td>
+                                            <td class="product-name">Lorem Ipsum</td>
+                                            <td>#25422</td>
+                                            <td>Nov 4th,2023</td>
+                                            <td>
+                                                <div class="customer-info">
+                                                    <div class="customer-avatar">S</div>
+                                                    Shadab
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="status-badge status-delivered">
+                                            <span class="status-dot"></span> Delivered
+                                                </span>
+                                            </td>
+                                            <td>₹200.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="checkbox-cell"><input type="checkbox"></td>
+                                            <td class="product-name">Lorem Ipsum</td>
+                                            <td>#25421</td>
+                                            <td>Nov 2nd,2023</td>
+                                            <td>
+                                                <div class="customer-info">
+                                                    <div class="customer-avatar">Y</div>
+                                                    Yogesh
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="status-badge status-delivered">
+                                            <span class="status-dot"></span> Delivered
+                                                </span>
+                                            </td>
+                                            <td>₹200.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="checkbox-cell"><input type="checkbox"></td>
+                                            <td class="product-name">Lorem Ipsum</td>
+                                            <td>#25421</td>
+                                            <td>Nov 1st,2023</td>
+                                            <td>
+                                                <div class="customer-info">
+                                                    <div class="customer-avatar">S</div>
+                                                    Sunita
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="status-badge status-canceled">
+                                            <span class="status-dot"></span> Canceled
+                                                </span>
+                                            </td>
+                                            <td>₹200.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="checkbox-cell"><input type="checkbox"></td>
+                                            <td class="product-name">Lorem Ipsum</td>
+                                            <td>#25421</td>
+                                            <td>Nov 1st,2023</td>
+                                            <td>
+                                                <div class="customer-info">
+                                                    <div class="customer-avatar">P</div>
+                                                    Priyanka
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="status-badge status-delivered">
+                                            <span class="status-dot"></span> Delivered
+                                                </span>
+                                            </td>
+                                            <td>₹200.00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="pagination">
+                            <a href="#" class="pagination-item active">1</a>
+                            <a href="#" class="pagination-item">2</a>
+                            <a href="#" class="pagination-item">3</a>
+                            <span class="pagination-item">...</span>
+                            <a href="#" class="pagination-item">10</a>
+                            <a href="#" class="pagination-item next">NEXT <i class="fas fa-chevron-right"></i></a>
+                        </div>
+
+                        <%- include("partials/footer") %>
+
+                    </section>
+            </div>
+    </div>
+</body>
+
+</html>
+<script src="/js/script.js"></script>

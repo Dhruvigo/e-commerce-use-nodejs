@@ -1,0 +1,241 @@
+<!-- <h1>Welcome, <%= user.username %> 🎉</h1>
+<a href="/logout">Logout</a> -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style1.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<style>
+    /* General Styling */
+</style>
+
+<body>
+    <div class="dashboard-container">
+        <!-- <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="https://i.imgur.com/uFmNX2d.png" alt="Arik Logo" class="logo">
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="#"><i class="fas fa-tachometer-alt"></i> DASHBOARD</a></li>
+                    <li><a href="C:\Users\DEV-2\node-js-dhruvi\desgin\product.html"><i class="fas fa-box"></i> ALL PRODUCTS</a></li>
+                    <li><a href="C:\Users\DEV-2\node-js-dhruvi\desgin\orderlist.html"><i class="fas fa-list-ul"></i> ORDER LIST</a></li>
+                    <li>
+                        <a href="#" class="category-toggle">
+                            <span><i class="fas fa-tags"></i> Categories</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside> -->
+        <%- include("partials/sider") %>
+
+            <main class="main-content">
+                <%- include("partials/header") %>
+
+
+                    <section class="stats-cards">
+                        <div class="card">
+                            <div class="card-icon"><i class="fas fa-box-open"></i></div>
+                            <div class="card-info">
+                                <p>Total Orders</p>
+                                <h3>₹126.500</h3>
+                                <div class="card-growth">
+                                    <span class="positive-growth"><i class="fas fa-arrow-up"></i> 34.7%</span>
+                                    <small>Compared to Oct 2023</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon"><i class="fas fa-sync-alt"></i></div>
+                            <div class="card-info">
+                                <p>Active Orders</p>
+                                <h3>₹126.500</h3>
+                                <div class="card-growth">
+                                    <span class="positive-growth"><i class="fas fa-arrow-up"></i> 34.7%</span>
+                                    <small>Compared to Oct 2023</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon"><i class="fas fa-check-circle"></i></div>
+                            <div class="card-info">
+                                <p>Completed Orders</p>
+                                <h3>₹126.500</h3>
+                                <div class="card-growth">
+                                    <span class="positive-growth"><i class="fas fa-arrow-up"></i> 34.7%</span>
+                                    <small>Compared to Oct 2023</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon"><i class="fas fa-undo"></i></div>
+                            <div class="card-info">
+                                <p>Return Orders</p>
+                                <h3>₹126.500</h3>
+                                <div class="card-growth">
+                                    <span class="positive-growth"><i class="fas fa-arrow-up"></i> 34.7%</span>
+                                    <small>Compared to Oct 2023</small>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="data-section">
+                        <div class="card sale-graph">
+                            <div class="card-header">
+                                <h4>Sale Graph</h4>
+                                <div class="tabs">
+                                    <button class="tab-btn">WEEKLY</button>
+                                    <button class="tab-btn active">MONTHLY</button>
+                                    <button class="tab-btn">YEARLY</button>
+                                </div>
+                            </div>
+                            <div class="graph-container">
+                                <svg width="100%" height="200" viewBox="0 0 500 200" preserveAspectRatio="none">
+                           <line x1="0" y1="180" x2="500" y2="180" stroke="#E5E7EB" />
+                           <line x1="0" y1="135" x2="500" y2="135" stroke="#E5E7EB" />
+                           <line x1="0" y1="90" x2="500" y2="90" stroke="#E5E7EB" />
+                           <line x1="0" y1="45" x2="500" y2="45" stroke="#E5E7EB" />
+                           <polyline points="50,180 150,170 250,175 350,120 450,20" fill="none" stroke="#3B82F6" stroke-width="3"/>
+                       </svg>
+                                <div class="graph-labels">
+                                    <span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DEC</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card best-sellers">
+                            <div class="card-header">
+                                <h4>Best Sellers</h4>
+                            </div>
+                            <ul class="seller-list">
+                                <li>
+                                    <div class="seller-img"></div>
+                                    <div class="seller-info">
+                                        <p>Lorem Ipsum</p>
+                                        <small>₹126.500</small>
+                                    </div>
+                                    <div class="seller-sales">999</div>
+                                </li>
+                                <li>
+                                    <div class="seller-img"></div>
+                                    <div class="seller-info">
+                                        <p>Lorem Ipsum</p>
+                                        <small>₹126.500</small>
+                                    </div>
+                                    <div class="seller-sales">999</div>
+                                </li>
+                                <li>
+                                    <div class="seller-img"></div>
+                                    <div class="seller-info">
+                                        <p>Lorem Ipsum</p>
+                                        <small>₹126.500</small>
+                                    </div>
+                                    <div class="seller-sales">999</div>
+                                </li>
+                            </ul>
+                            <button class="report-btn">REPORT</button>
+                        </div>
+                    </section>
+
+                    <section class="card recent-orders">
+                        <div class="card-header">
+                            <h4>Recent Orders</h4>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox"></th>
+                                    <th>Product</th>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Customer Name</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>Lorem Ipsum</td>
+                                    <td>#25426</td>
+                                    <td>Nov 8th,2023</td>
+                                    <td class="customer-name"><img src="https://i.imgur.com/QpYgSjZ.png" alt="Avatar"> Kavin</td>
+                                    <td><span class="status delivered"></span> Delivered</td>
+                                    <td>₹200</td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>Lorem Ipsum</td>
+                                    <td>#25425</td>
+                                    <td>Nov 7th,2023</td>
+                                    <td class="customer-name"><img src="https://i.imgur.com/QpYgSjZ.png" alt="Avatar"> Komael</td>
+                                    <td><span class="status canceled"></span> Canceled</td>
+                                    <td>₹200</td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>Lorem Ipsum</td>
+                                    <td>#25424</td>
+                                    <td>Nov 6th,2023</td>
+                                    <td class="customer-name"><img src="https://i.imgur.com/QpYgSjZ.png" alt="Avatar"> Nikhil</td>
+                                    <td><span class="status delivered"></span> Delivered</td>
+                                    <td>₹200</td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>Lorem Ipsum</td>
+                                    <td>#25423</td>
+                                    <td>Nov 5th,2023</td>
+                                    <td class="customer-name"><img src="https://i.imgur.com/QpYgSjZ.png" alt="Avatar"> Shivam</td>
+                                    <td><span class="status canceled"></span> Canceled</td>
+                                    <td>₹200</td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>Lorem Ipsum</td>
+                                    <td>#25422</td>
+                                    <td>Nov 4th,2023</td>
+                                    <td class="customer-name"><img src="https://i.imgur.com/QpYgSjZ.png" alt="Avatar"> Shadab</td>
+                                    <td><span class="status delivered"></span> Delivered</td>
+                                    <td>₹200</td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>Lorem Ipsum</td>
+                                    <td>#25421</td>
+                                    <td>Nov 2nd,2023</td>
+                                    <td class="customer-name"><img src="https://i.imgur.com/QpYgSjZ.png" alt="Avatar"> Yogesh</td>
+                                    <td><span class="status delivered"></span> Delivered</td>
+                                    <td>₹200</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <!-- <footer class="main-footer">
+                <p>© 2023 - puistron Dashboard</p>
+                <div class="footer-links">
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Policy</a>
+                </div>
+            </footer> -->
+                    <%- include("partials/footer") %>
+
+            </main>
+    </div>
+</body>
+
+</html>
+<script src="/js/script.js"></script>

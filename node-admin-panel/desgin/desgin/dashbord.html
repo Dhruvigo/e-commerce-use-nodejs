@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<style>
+/* General Styling */
+:root {
+    --sidebar-bg: #0B2545;
+    --main-bg: #F3F4F6;
+    --card-bg: #FFFFFF;
+    --text-primary: #1F2937;
+    --text-secondary: #6B7286;
+    --accent-blue: #2563EB;
+    --accent-green: #10B981;
+    --accent-orange: #F97316;
+    --border-color: #E5E7EB;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--main-bg);
+    color: var(--text-primary);
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: var(--sidebar-bg);
+    color: white;
+    padding: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    margin-bottom: 40px;
+}
+
+.logo {
+    width: 100px;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+}
+
+.sidebar-nav li {
+    margin-bottom: 10px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #A9B4C7;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.sidebar-nav a i {
+    margin-right: 15px;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-nav li.active a,
+.sidebar-nav a:hover {
+    background-color: var(--accent-blue);
+    color: white;
+}
+
+.category-toggle span {
+    display: flex;
+    align-items: center;
+}
+
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.header-left h1 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.breadcrumb {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-right i {
+    font-size: 18px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.admin-btn {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.date-picker {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+/* Cards */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Stats Cards */
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.stats-cards .card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.card-icon {
+    font-size: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: #EFF6FF;
+    color: var(--accent-blue);
+}
+
+.card-info p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.card-info h3 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 4px 0;
+}
+
+.card-growth {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.positive-growth {
+    color: var(--accent-green);
+    font-weight: 500;
+}
+
+.card-growth small {
+    color: var(--text-secondary);
+}
+
+/* Data Section (Graph & Sellers) */
+.data-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.sale-graph .tabs {
+    display: flex;
+    background-color: var(--main-bg);
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.tab-btn {
+    border: none;
+    background-color: transparent;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+.tab-btn.active {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.graph-container {
+    position: relative;
+}
+
+.graph-labels {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+}
+
+/* Best Sellers */
+.seller-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.seller-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.seller-img {
+    width: 40px;
+    height: 40px;
+    background-color: var(--border-color);
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.seller-info {
+    flex-grow: 1;
+}
+
+.seller-info p {
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.seller-info small {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.seller-sales {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.report-btn {
+    width: 100%;
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.report-btn:hover {
+    background-color: #1D4ED8;
+}
+
+/* Recent Orders Table */
+.recent-orders table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.recent-orders th, .recent-orders td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.recent-orders th {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.customer-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.customer-name img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+
+.status {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.status.delivered {
+    background-color: var(--accent-green);
+}
+
+.status.canceled {
+    background-color: var(--accent-orange);
+}
+
+/* Footer */
+.main-footer {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* Basic Responsiveness */
+@media (max-width: 1200px) {
+    .stats-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .data-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+    }
+    .stats-cards {
+        grid-template-columns: 1fr;
+    }
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+}
+</style>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="https://i.imgur.com/uFmNX2d.png" alt="Arik Logo" class="logo">
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="#"><i class="fas fa-tachometer-alt"></i> DASHBOARD</a></li>
+                    <li><a href="C:\Users\DEV-2\node-js-dhruvi\desgin\product.html"><i class="fas fa-box"></i> ALL PRODUCTS</a></li>
+                    <li><a href="C:\Users\DEV-2\node-js-dhruvi\desgin\orderlist.html"><i class="fas fa-list-ul"></i> ORDER LIST</a></li>
+                    <li>
+                        <a href="#" class="category-toggle">
+                            <span><i class="fas fa-tags"></i> Categories</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <h1>Dashboard</h1>
+                    <p class="breadcrumb">Home > Dashboard</p>
+                </div>
+                <div class="header-right">
+                    <i class="fas fa-search"></i>
+                    <i class="fas fa-bell"></i>
+                    <button class="admin-btn">ADMIN</button>
+                    <div class="date-picker">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Oct 11,2023 - Nov 10,2023</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="stats-cards">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-box-open"></i></div>
+                    <div class="card-info">
+                        <p>Total Orders</p>
+                        <h3>₹126.500</h3>
+                        <div class="card-growth">
+                            <span class="positive-growth"><i class="fas fa-arrow-up"></i> 34.7%</span>
+                            <small>Compared to Oct 2023</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-sync-alt"></i></div>
+                    <div class="card-info">
+                        <p>Active Orders</p>
+                        <h3>₹126.500</h3>
+                        <div class="card-growth">
+                            <span class="positive-growth"><i class="fas fa-arrow-up"></i> 34.7%</span>
+                            <small>Compared to Oct 2023</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="card-info">
+                        <p>Completed Orders</p>
+                        <h3>₹126.500</h3>
+                        <div class="card-growth">
+                           <span class="positive-growth"><i class="fas fa-arrow-up"></i> 34.7%</span>
+                           <small>Compared to Oct 2023</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-undo"></i></div>
+                    <div class="card-info">
+                        <p>Return Orders</p>
+                        <h3>₹126.500</h3>
+                        <div class="card-growth">
+                            <span class="positive-growth"><i class="fas fa-arrow-up"></i> 34.7%</span>
+                           <small>Compared to Oct 2023</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="data-section">
+                <div class="card sale-graph">
+                    <div class="card-header">
+                        <h4>Sale Graph</h4>
+                        <div class="tabs">
+                            <button class="tab-btn">WEEKLY</button>
+                            <button class="tab-btn active">MONTHLY</button>
+                            <button class="tab-btn">YEARLY</button>
+                        </div>
+                    </div>
+                    <div class="graph-container">
+                       <svg width="100%" height="200" viewBox="0 0 500 200" preserveAspectRatio="none">
+                           <line x1="0" y1="180" x2="500" y2="180" stroke="#E5E7EB" />
+                           <line x1="0" y1="135" x2="500" y2="135" stroke="#E5E7EB" />
+                           <line x1="0" y1="90" x2="500" y2="90" stroke="#E5E7EB" />
+                           <line x1="0" y1="45" x2="500" y2="45" stroke="#E5E7EB" />
+                           <polyline points="50,180 150,170 250,175 350,120 450,20" fill="none" stroke="#3B82F6" stroke-width="3"/>
+                       </svg>
+                       <div class="graph-labels">
+                           <span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DEC</span>
+                       </div>
+                    </div>
+                </div>
+                <div class="card best-sellers">
+                    <div class="card-header">
+                        <h4>Best Sellers</h4>
+                    </div>
+                    <ul class="seller-list">
+                        <li>
+                            <div class="seller-img"></div>
+                            <div class="seller-info">
+                                <p>Lorem Ipsum</p>
+                                <small>₹126.500</small>
+                            </div>
+                            <div class="seller-sales">999</div>
+                        </li>
+                        <li>
+                            <div class="seller-img"></div>
+                            <div class="seller-info">
+                                <p>Lorem Ipsum</p>
+                                <small>₹126.500</small>
+                            </div>
+                            <div class="seller-sales">999</div>
+                        </li>
+                        <li>
+                            <div class="seller-img"></div>
+                            <div class="seller-info">
+                                <p>Lorem Ipsum</p>
+                                <small>₹126.500</small>
+                            </div>
+                            <div class="seller-sales">999</div>
+                        </li>
+                    </ul>
+                    <button class="report-btn">REPORT</button>
+                </div>
+            </section>
+
+            <section class="card recent-orders">
+                 <div class="card-header">
+                    <h4>Recent Orders</h4>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox"></th>
+                            <th>Product</th>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Customer Name</th>
+                            <th>Status</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>Lorem Ipsum</td>
+                            <td>#25426</td>
+                            <td>Nov 8th,2023</td>
+                            <td class="customer-name"><img src="https://i.imgur.com/QpYgSjZ.png" alt="Avatar"> Kavin</td>
+                            <td><span class="status delivered"></span> Delivered</td>
+                            <td>₹200</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>Lorem Ipsum</td>
+                            <td>#25425</td>
+                            <td>Nov 7th,2023</td>
+                            <td class="customer-name"><img src="https://i.imgur.com/QpYgSjZ.png" alt="Avatar"> Komael</td>
+                            <td><span class="status canceled"></span> Canceled</td>
+                            <td>₹200</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>Lorem Ipsum</td>
+                            <td>#25424</td>
+                            <td>Nov 6th,2023</td>
+                            <td class="customer-name"><img src="https://i.imgur.com/QpYgSjZ.png" alt="Avatar"> Nikhil</td>
+                            <td><span class="status delivered"></span> Delivered</td>
+                            <td>₹200</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>Lorem Ipsum</td>
+                            <td>#25423</td>
+                            <td>Nov 5th,2023</td>
+                            <td class="customer-name"><img src="https://i.imgur.com/QpYgSjZ.png" alt="Avatar"> Shivam</td>
+                            <td><span class="status canceled"></span> Canceled</td>
+                            <td>₹200</td>
+                        </tr>
+                         <tr>
+                            <td><input type="checkbox"></td>
+                            <td>Lorem Ipsum</td>
+                            <td>#25422</td>
+                            <td>Nov 4th,2023</td>
+                            <td class="customer-name"><img src="https://i.imgur.com/QpYgSjZ.png" alt="Avatar"> Shadab</td>
+                            <td><span class="status delivered"></span> Delivered</td>
+                            <td>₹200</td>
+                        </tr>
+                         <tr>
+                            <td><input type="checkbox"></td>
+                            <td>Lorem Ipsum</td>
+                            <td>#25421</td>
+                            <td>Nov 2nd,2023</td>
+                            <td class="customer-name"><img src="https://i.imgur.com/QpYgSjZ.png" alt="Avatar"> Yogesh</td>
+                            <td><span class="status delivered"></span> Delivered</td>
+                            <td>₹200</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <footer class="main-footer">
+                <p>© 2023 - puistron Dashboard</p>
+                <div class="footer-links">
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Policy</a>
+                </div>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

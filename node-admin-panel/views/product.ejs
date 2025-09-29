@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style1.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<style>
+    /* General Styling */
+    /* Stats Cards */
+</style>
+
+<body>
+    <div class="dashboard-container">
+        <%- include("partials/sider") %>
+
+
+            <div class="main-content">
+                <%- include("partials/header") %>
+                    <div class="content-header">
+                        <div>
+                            <!-- <h2>All Products</h2> -->
+                            <!-- <p>Home > All Products</p> -->
+                        </div>
+                        <a href="#" class="add-product-btn" id="openProductForm">
+                            <i class="fas fa-plus"></i> ADD NEW PRODUCT
+                        </a>
+                    </div>
+                    <!-- Modal Form -->
+                    <div id="productModal" class="modal">
+                        <div class="modal-content">
+                            <span class="close">&times;</span>
+                            <h2>Add New Product</h2>
+                            <form action="/product/add" method="POST" enctype="multipart/form-data">
+                                <label for="name">Product Name:</label>
+                                <input type="text" id="name" name="name" required>
+
+                                <label for="description">Description:</label>
+                                <textarea id="description" name="description" required></textarea>
+
+                                <label for="price">Price:</label>
+                                <input type="number" id="price" name="price" step="0.01" required>
+
+                                <label for="image">Image:</label>
+                                <input type="file" id="image" name="image" accept="image/*" required>
+
+                                <button type="submit">Add Product</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <div class="card-header">
+                                <div class="product-details">
+                                    <span class="product-name">Lorem Ipsum</span>
+                                    <span class="product-type">Battery</span>
+                                </div>
+                                <div class="product-price">₹110.40</div>
+                            </div>
+                            <div class="product-image-placeholder"></div>
+                            <p class="product-summary">
+                                Summary is placeholder text commonly used in the graphic.
+                            </p>
+                            <div class="card-footer">
+                                <div class="stat-item">
+                                    <span class="stat-label">Sales <span class="arrow-up">↑</span> 1269</span>
+                                    <div class="stats-graph"></div>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Remaining Products</span>
+                                    <span class="stat-value">1269</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="card-header">
+                                <div class="product-details">
+                                    <span class="product-name">Lorem Ipsum</span>
+                                    <span class="product-type">Battery</span>
+                                </div>
+                                <div class="product-price">₹110.40</div>
+                            </div>
+                            <div class="product-image-placeholder"></div>
+                            <p class="product-summary">
+                                Summary is placeholder text commonly used in the graphic.
+                            </p>
+                            <div class="card-footer">
+                                <div class="stat-item">
+                                    <span class="stat-label">Sales <span class="arrow-up">↑</span> 1269</span>
+                                    <div class="stats-graph"></div>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Remaining Products</span>
+                                    <span class="stat-value">1269</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="card-header">
+                                <div class="product-details">
+                                    <span class="product-name">Lorem Ipsum</span>
+                                    <span class="product-type">Battery</span>
+                                </div>
+                                <div class="product-price">₹110.40</div>
+                            </div>
+                            <div class="product-image-placeholder"></div>
+                            <p class="product-summary">
+                                Summary is placeholder text commonly used in the graphic.
+                            </p>
+                            <div class="card-footer">
+                                <div class="stat-item">
+                                    <span class="stat-label">Sales <span class="arrow-up">↑</span> 1269</span>
+                                    <div class="stats-graph"></div>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Remaining Products</span>
+                                    <span class="stat-value">1269</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <%- include("partials/footer") %>
+
+            </div>
+    </div>
+</body>
+<script src="/js/script.js"></script>
+
+</html>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const modal = document.getElementById("productModal");
+        const openBtn = document.getElementById("openProductForm");
+        const closeBtn = modal.querySelector(".close");
+
+        openBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            modal.style.display = "block";
+        });
+
+        closeBtn.addEventListener("click", () => {
+            modal.style.display = "none";
+        });
+
+        window.addEventListener("click", (e) => {
+            if (e.target == modal) modal.style.display = "none";
+        });
+    });
+</script>
